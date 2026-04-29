@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 export class ReportsComponent implements OnInit {
   isLoading = false;
   selectedPeriod = 'month';
+  showMoreInsightsExpanded = false;
 
   reportData = {
     totalSales: 0,
@@ -165,5 +166,10 @@ Generado: ${new Date().toLocaleString()}
 
   goBack(): void {
     this.router.navigate(['/admin/dashboard']);
+  }
+
+  showMoreInsights(): void {
+    this.showMoreInsightsExpanded = !this.showMoreInsightsExpanded;
+    console.log('💡 Mostrando más insights:', this.showMoreInsightsExpanded);
   }
 }
